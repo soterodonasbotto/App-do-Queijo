@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Queijos de Portugal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --card: #fffdf9;
+      --text: #2c2418;
+      --muted: #6d6254;
+      --primary: #8b5e34;
+      --accent: #d8b36a;
+      --border: #e6dccf;
+      --ok: #356859;
+      --bad: #9a2f2f;
+      --shadow: 0 10px 25px rgba(70, 48, 23, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #fbf7f0 0%, #f4eee4 100%);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 20px;
+      background: #fff8ec;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); }
+    h2 { margin-top: 0; }
+    nav {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a, button.filter, .quiz-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav a:hover, button.filter:hover, button.filter.active, .quiz-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    main { padding: 28px 20px 50px; }
+    .info, .cards, .quiz { margin-bottom: 30px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin-top: 0; margin-bottom: 8px; }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .big { font-size: 1.1rem; line-height: 1.7; }
+    .mapzone {
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+      margin: 12px 0;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+    .quiz-box {
+      background: #fff9ee;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .question { font-weight: 700; margin-bottom: 12px; font-size: 1.08rem; }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+    }
+    .answers button:hover { border-color: var(--primary); }
+    .result, .score { margin-top: 14px; font-weight: 700; }
+    .score { color: var(--primary); }
+    footer {
+      padding: 24px 20px 40px;
+      color: #6d6254;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Queijos de Portugal</h1>
+      <nav>
+        <a href="#tipos">Tipos</a>
+        <a href="#selos">Selos</a>
+        <a href="#zonas">Zonas</a>
+        <a href="#exemplos">Exemplos</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero card">
+          </section>
+
+    <section id="tipos" class="info">
+      <h2 contenteditable="true">Tipos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Queijo fresco</h3>
+          <p>É um queijo que não passa por maturação. Costuma ser mais húmido, suave e consumido pouco tempo depois de ser feito.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo curado</h3>
+          <p>Passa por um período de cura ou maturação. Fica mais firme e com sabor mais intenso.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo amanteigado</h3>
+          <p>Tem textura cremosa e macia. Exemplos conhecidos são o Serra da Estrela e o Azeitão.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo de ovelha</h3>
+          <p>É feito com leite de ovelha. Exemplos: Serra da Estrela, Azeitão, Nisa, Évora e Serpa.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo de cabra</h3>
+          <p>É feito com leite de cabra e costuma ter sabor mais intenso. Exemplo: Cabra Transmontano.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo de vaca</h3>
+          <p>É feito com leite de vaca. Exemplos: São Jorge e Pico.</p>
+        </article>
+        <article class="card">
+          <h3>Mistura de leites</h3>
+          <p>Alguns queijos usam leite de ovelha e cabra, como o Rabaçal e os queijos DOP da Beira Baixa.</p>
+        </article>
+        <article class="card">
+          <h3>Queijo vegan</h3>
+          <p>É uma alternativa vegetal ao queijo tradicional e não usa ingredientes de origem animal. Pode ser feito com caju, soja, sementes ou outros ingredientes vegetais.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="selos" class="info">
+      <h2 contenteditable="true">O que é o selo DOP?</h2>
+      <div class="legend">
+        <div class="card">
+          <h3>DOP</h3>
+          <p>Denominação de Origem Protegida. Garante que o queijo foi produzido de forma tradicional e apenas numa zona delimitada.</p>
+        </div>
+        <div class="card">
+          <h3>Porque é importante?</h3>
+          <p>Protege a autenticidade do produto, a ligação ao território, os métodos tradicionais e as características do queijo.</p>
+        </div>
+        <div class="card">
+          <h3>Exemplo</h3>
+          <p>O Queijo de Azeitão DOP só pode ser produzido nos concelhos de Palmela, Setúbal e Sesimbra.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="zonas" class="info">
+      <h2 contenteditable="true">Zonas de produção</h2>
+      <div class="card">
+        <div class="mapzone"><strong>Serra da Estrela / Beira Interior</strong> — famosa pelo Queijo Serra da Estrela.</div>
+        <div class="mapzone"><strong>Península de Setúbal</strong> — zona do Queijo de Azeitão.</div>
+        <div class="mapzone"><strong>Trás-os-Montes e Alto Douro</strong> — zona do Queijo de Cabra Transmontano.</div>
+        <div class="mapzone"><strong>Açores</strong> — produção de queijos como São Jorge e Pico.</div>
+        <div class="mapzone"><strong>Alentejo</strong> — região de queijos como Nisa, Évora e Serpa.</div>
+        <div class="mapzone"><strong>Beira Baixa</strong> — zona dos queijos de Castelo Branco, Amarelo da Beira Baixa e Picante da Beira Baixa.</div>
+        <div class="mapzone"><strong>Penela / Rabaçal</strong> — região tradicional do Queijo Rabaçal.</div>
+        <div class="mapzone"><strong>Terras de Miranda</strong> — zona ligada a queijos tradicionais de Trás-os-Montes.</div>
+        <div class="mapzone"><strong>Minho</strong> — também existe produção artesanal de alguns queijos regionais.</div>
+        <div class="mapzone"><strong>Douro</strong> — inclui áreas de produção tradicional no norte interior.</div>
+      </div>
+    </section>
+
+    <section id="exemplos" class="cards">
+      <h2 contenteditable="true">Exemplos de queijos portugueses</h2>
+      <div class="controls">
+        <button class="filter active" data-filter="all">Todos</button>
+        <button class="filter" data-filter="ovelha">Ovelha</button>
+        <button class="filter" data-filter="cabra">Cabra</button>
+        <button class="filter" data-filter="vaca">Vaca</button>
+        <button class="filter" data-filter="misto">Mistura</button>
+      </div>
+      <div class="grid" id="cheeseGrid">
+        <article class="card cheese" data-type="ovelha">
+                    <h3>Serra da Estrela</h3>
+          <p>É um dos queijos mais conhecidos de Portugal e é produzido na região da Serra da Estrela.</p>
+        </article>
+        <article class="card cheese" data-type="ovelha">
+                    <h3>Azeitão</h3>
+          <p>Tem pasta semi-mole e amanteigada, sabor ligeiramente picante e é produzido em Palmela, Setúbal e Sesimbra.</p>
+        </article>
+        <article class="card cheese" data-type="cabra">
+                    <h3>Cabra Transmontano</h3>
+          <p>Queijo curado de Trás-os-Montes e Alto Douro, com sabor intenso.</p>
+        </article>
+        <article class="card cheese" data-type="vaca">
+                    <h3>São Jorge</h3>
+          <p>Produzido na ilha de São Jorge, nos Açores. É firme e tem sabor intenso.</p>
+        </article>
+        <article class="card cheese" data-type="vaca">
+                    <h3>Pico</h3>
+          <p>Produzido na ilha do Pico, nos Açores, com textura semi-dura e sabor intenso.</p>
+        </article>
+        <article class="card cheese" data-type="misto">
+                    <h3>Rabaçal</h3>
+          <p>É feito com leite cru de ovelha e cabra na região de Penela.</p>
+        </article>
+        <article class="card cheese" data-type="ovelha">
+                    <h3>Nisa</h3>
+          <p>Queijo do Alto Alentejo, feito com leite cru de ovelha e coalho vegetal.</p>
+        </article>
+        <article class="card cheese" data-type="ovelha">
+                    <h3>Évora</h3>
+          <p>Queijo alentejano de textura firme, aroma marcado e sabor ligeiramente ácido e salgado.</p>
+        </article>
+        <article class="card cheese" data-type="ovelha">
+                    <h3>Serpa</h3>
+          <p>Queijo tradicional do Alentejo, conhecido pela pasta amanteigada e sabor forte.</p>
+        </article>
+        <article class="card cheese" data-type="misto">
+                    <h3>Castelo Branco</h3>
+          <p>Faz parte dos queijos DOP da Beira Baixa.</p>
+        </article>
+        <article class="card cheese" data-type="misto">
+                    <h3>Amarelo da Beira Baixa</h3>
+          <p>Outro queijo DOP tradicional da Beira Baixa.</p>
+        </article>
+        <article class="card cheese" data-type="misto">
+                    <h3>Picante da Beira Baixa</h3>
+          <p>Queijo de sabor mais intenso, também integrado na DOP da Beira Baixa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz">
+      <h2 contenteditable="true">Quiz com 5 perguntas</h2>
+      <div class="quiz-box">
+        <div class="question" id="question"></div>
+        <div class="answers" id="answers"></div>
+        <div class="result" id="result"></div>
+        <div class="score" id="score"></div>
+        <button class="quiz-btn" id="nextBtn" style="display:none; margin-top:14px;">Próxima pergunta</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Informação resumida para contexto escolar. Podes usar esta app para apresentar o tema, estudar ou mostrar ao professor.</p>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter');
+    const cheeses = document.querySelectorAll('.cheese');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cheeses.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.type === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    const quizData = [
+      { q: 'O que significa DOP?', a: ['Documento Oficial do Produtor', 'Denominação de Origem Protegida', 'Departamento de Origem Portuguesa'], c: 1 },
+      { q: 'Em que zona é produzido o Queijo de Azeitão?', a: ['Açores', 'Península de Setúbal', 'Madeira'], c: 1 },
+      { q: 'Qual destes é um queijo de vaca?', a: ['São Jorge', 'Azeitão', 'Nisa'], c: 0 },
+      { q: 'Qual é um queijo conhecido da Beira Baixa?', a: ['Castelo Branco', 'Pico', 'Azeitão'], c: 0 },
+      { q: 'O queijo vegan usa ingredientes de origem animal?', a: ['Sim', 'Não', 'Às vezes'], c: 1 }
+    ];
+
+    let current = 0;
+    let points = 0;
+
+    const questionEl = document.getElementById('question');
+    const answersEl = document.getElementById('answers');
+    const resultEl = document.getElementById('result');
+    const scoreEl = document.getElementById('score');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function loadQuestion() {
+      const item = quizData[current];
+      questionEl.textContent = (current + 1) + '. ' + item.q;
+      answersEl.innerHTML = '';
+      resultEl.textContent = '';
+      nextBtn.style.display = 'none';
+      item.a.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersEl.appendChild(btn);
+      });
+      scoreEl.textContent = 'Pontuação: ' + points + ' / ' + quizData.length;
+    }
+
+    function checkAnswer(index) {
+      const correct = quizData[current].c;
+      const buttons = answersEl.querySelectorAll('button');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correct) btn.style.borderColor = '#2f6b39';
+        if (i === index && i !== correct) btn.style.borderColor = '#9a2f2f';
+      });
+      if (index === correct) {
+        points++;
+        resultEl.textContent = 'Correto!';
+        resultEl.style.color = '#2f6b39';
+      } else {
+        resultEl.textContent = 'Resposta errada.';
+        resultEl.style.color = '#9a2f2f';
+      }
+      scoreEl.textContent = 'Pontuação: ' + points + ' / ' + quizData.length;
+      if (current < quizData.length - 1) {
+        nextBtn.style.display = 'inline-block';
+      } else {
+        resultEl.textContent += ' Quiz terminado!';
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      current++;
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
